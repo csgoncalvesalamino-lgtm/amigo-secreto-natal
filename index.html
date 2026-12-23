@@ -160,6 +160,45 @@ $("draw").addEventListener("click",async()=>{
   btn.textContent="Sorteio concluído";
  }catch(e){message($("drawMsg"),e.message,"error");show($("drawMsg"));btn.disabled=false;btn.textContent="🎁 Realizar sorteio secreto";}
 });
+$("deleteEvent").addEventListener("click", async () => {
+  if (!currentEvent) return;
+
+  const confirmed = confirm(
+    "Tem certeza que deseja excluir este grupo e todos os participantes? Essa ação não pode ser desfeita."
+  );
+
+  if (!confirmed) return;
+
+  const btn = $("deleteEvent");
+  btn.disabled = true;
+  btn.textContent = "Excluindo...";
+
+  try {
+    await callRpc("delete_secret_event", {
+      p_event_id: currentEvent.event_id,
+      p_organizer_token: currentEvent.organizer_token
+    });
+
+    currentEvent = null;
+    hide($("organizer"));
+    show($("setup"));
+
+    $("group").value = "";
+    $("eventDate").value = "";
+    $("budget").value = "";
+    $("place").value = "";
+    $("participants").value = "";
+
+    message($("setupMsg"), "Grupo excluído com sucesso!", "success");
+    show($("setupMsg"));
+
+  } catch (e) {
+    message($("deleteMsg"), e.message, "error");
+    show($("deleteMsg"));
+    btn.disabled = false;
+    btn.textContent = "🗑️ Excluir grupo";
+  }
+});
 
 const params=new URLSearchParams(location.search);
 if(params.has("p")) openParticipant(params.get("p"));
