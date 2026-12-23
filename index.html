@@ -126,7 +126,19 @@ $("create").addEventListener("click",async()=>{
    const link=document.createElement("a");link.href=participantUrl(p.token);link.textContent="Abrir link individual";link.target="_blank";link.rel="noopener";
    const copy=document.createElement("button");copy.className="secondary";copy.style.marginLeft="8px";copy.style.padding="7px 10px";copy.textContent="Copiar";
    copy.addEventListener("click",async()=>{await navigator.clipboard.writeText(link.href);copy.textContent="Copiado!";});
-   row.append(label,link,copy);$("participantLinks").append(row);
+   const whatsapp = document.createElement("button");
+   whatsapp.className = "secondary";
+   whatsapp.style.marginLeft = "8px";
+   whatsapp.textContent = "WhatsApp";
+
+   whatsapp.addEventListener("click", () => {
+   const text = `Olá, ${p.name}! 🎄 Seu link individual do Amigo Secreto é: ${link.href}`;
+   window.open(
+    "https://wa.me/?text=" + encodeURIComponent(text),
+    "_blank"
+  );
+});
+row.append(label, link, copy, whatsapp);
   });
   hide($("setup"));show($("organizer"));
  }catch(e){message($("setupMsg"),e.message,"error");show($("setupMsg"));}
