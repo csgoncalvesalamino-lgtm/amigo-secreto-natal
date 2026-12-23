@@ -69,7 +69,7 @@ footer{text-align:center;color:#77877b;font-size:12px;padding:18px}
   CONFIGURAÇÃO: substitua pelos dados do seu projeto Supabase.
   Project Settings > API > Project URL e anon/public key.
 */
-const SUPABASE_URL = "https://gojdgdlfvvsuocqijyva.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://gojdgdlfvvsuocqijyva.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_kPKXgnM6U8MCn7vJo-6BEg_0hlmlDHw";
 const configured = !SUPABASE_URL.startsWith("COLE_AQUI") && !SUPABASE_ANON_KEY.startsWith("COLE_AQUI");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
