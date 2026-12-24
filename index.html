@@ -143,7 +143,8 @@ $("create").addEventListener("click",async()=>{
   );
 });
 row.append(label, link, copy, whatsapp);
-  });
+$("participantLinks").append(row);
+});
   hide($("setup"));show($("organizer"));
  }catch(e){message($("setupMsg"),e.message,"error");show($("setupMsg"));}
  finally{btn.disabled=false;btn.textContent="Criar grupo e gerar links";}
